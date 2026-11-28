@@ -1529,7 +1529,7 @@ local SPECS = {
 	{ "NeutralizeLighting", false },
 
 	-- Streaming (StreamingEnabled games): request the map around the character before saving
-	{ "SetStreaming", false },
+	{ "SetStreaming", true },
 	{ "StreamingAreaSize", 10000 }, -- side of the square swept around StreamingCenter, in studs
 	{ "StreamingRadius", 512 }, -- grid spacing and settle radius, in studs
 	{ "StreamingCenter", false }, -- Vector3; false = the character's position
