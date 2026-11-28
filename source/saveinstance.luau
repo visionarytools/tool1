@@ -3758,25 +3758,34 @@ local Serialize = {}
 
 local function readme(version)
 	return table.concat({
-		"--[[",
-		"\tSaved with SaveInstance 420 Edition " .. version,
-		"\tPlace " .. tostring(game.PlaceId) .. ", saved " .. os.date("!%Y-%m-%d %H:%M UTC") .. " with " .. Env.executor,
-		"",
-		"\tWhat a client can save:",
-		"\t- Server scripts never reach the client, so they contain only a note, and",
-		"\t  ServerScriptService / ServerStorage start empty.",
-		"\t- LocalScripts and ModuleScripts are decompiled; decompiled code can need fixes.",
-		"\t- Only content streamed in to this client is saved.",
-		"\t- MeshParts that use private assets can show as grey boxes in Studio.",
-		"",
-		"\tTips:",
-		"\t- Save the place as .rbxl from Studio right away (smaller, faster to open).",
-		"\t- Camera stuck: workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed, or delete the Camera.",
-		"\t- Character will not spawn: move the scripts out of StarterPlayer, then run",
-		"\t  game:GetService(\"Players\").CharacterAutoLoads = true in the command bar.",
-		"]]",
-		"return nil",
-		"",
+		"--[[
+			Thank you for choosing Austin Parks to Save Instance the Roblox game of your choosing! You can submit another Save Instance request by creating a Support Ticket within the [VS] Visionary Studios Discord Server (https://discord.gg/D3GusB9qWK) :)
+	
+			Please keep in mind of the following:
+	
+			1) Server Scripts, ServerScriptService, and ServerStorage are impossible to save due to FilteringEnabled.
+	
+			2) If your player cannot spawn into the game, please move the scripts in StarterPlayerScripts somewhere else. Then run "game:GetService("Players").CharacterAutoLoads = true" in the Command Bar.
+	
+			3) If the chat system does not work, please use the Explorer to delete everything inside of the TextChatService/Chat service(s).
+			OR you can run "game:GetService("Chat"):ClearAllChildren() game:GetService("TextChatService"):ClearAllChildren()" in the Command Bar.
+	
+			4) If Union and MeshPart collisions do not work, please run the script below in the Command Bar:
+	
+			local CoreGui = game:GetService("CoreGui")
+			local Default = Enum.CollisionFidelity.Default
+	
+			for i, v in game:GetDescendants() do
+				if v:IsA("TriangleMeshPart") and not v:IsDescendantOf(CoreGui) then
+					v.CollisionFidelity = Default
+				end
+			end
+	
+			print("Done!")
+	
+			5) If you cannot move your camera, please run this script "game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed" in the Command Bar.
+			OR use the Explorer to delete the Camera object.
+		]]"
 	}, "\n")
 end
 
