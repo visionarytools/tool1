@@ -3733,7 +3733,7 @@ function Scripts.source(script, ignored)
 		return "-- Skipped by IgnoreList\n"
 	end
 	local result = resolve(script)
-	local source = result.note .. "\n"
+	local source = "-- " .. result.note .. "\n"
 	if result.source then
 		source ..= result.source
 	end
