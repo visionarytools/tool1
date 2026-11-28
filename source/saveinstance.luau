@@ -3515,10 +3515,10 @@ local function resolve(script)
 
 	if Scripts.kind(script) == "server" then
 		stats.server += 1
-		result = { note = "server script: its source is never sent to the client" }
+		result = { note = "[FilteringEnabled] Server Scripts are IMPOSSIBLE to save." }
 	elseif not state.backend and not options.DecompileJobless then
 		stats.unavailable += 1
-		result = { note = "not decompiled: decompiler " .. state.label }
+		result = { note = "Not Decompiled" }
 	else
 		local ok, bytecode = false, nil
 		if Env.getscriptbytecode then
@@ -3526,41 +3526,41 @@ local function resolve(script)
 		end
 		if not ok or type(bytecode) ~= "string" or bytecode == "" then
 			stats.unavailable += 1
-			result = { note = "no bytecode on this client" }
+			result = { note = "No Bytecode Found" }
 		else
 			local key = state.keys[script] or Env.hash(bytecode)
 			local known = cachedEntry(key)
 			if known and known.failure then
 				stats.failed += 1
-				result = { note = "decompile failed: " .. known.failure }
+				result = { note = "Decompile Failed: " .. known.failure }
 			elseif known then
 				if known.fresh then
 					known.fresh = nil -- the first script with this bytecode counts as the decompile
 					stats.decompiled += 1
-					result = { source = known.source, note = "decompiled with " .. known.by }
+					result = { source = known.source, note = "Thank you for choosing Austin Parks to Save Instance the Roblox game of your choosing! You can submit another Save Instance request by creating a Support Ticket within the [VS] Visionary Studios Discord Server (https://discord.gg/D3GusB9qWK) :)" }
 				else
 					stats.cached += 1
-					result = { source = known.source, note = "decompiled with " .. known.by .. " (cached)" }
+					result = { source = known.source, note = "Thank you for choosing Austin Parks to Save Instance the Roblox game of your choosing! You can submit another Save Instance request by creating a Support Ticket within the [VS] Visionary Studios Discord Server (https://discord.gg/D3GusB9qWK) :)" }
 				end
 			elseif options.DecompileJobless then
 				stats.unavailable += 1
-				result = { note = "not in the decompile cache (DecompileJobless)" }
+				result = { note = "Not Decompiled" }
 			elseif state.stopped then
 				stats.failed += 1
-				result = { note = "not decompiled: " .. state.label .. " stopped (" .. state.stopped .. ")" }
+				result = { note = "Not Decompiled" }
 			else
 				local kind, value = attempt(script, bytecode, state.timeout)
 				if kind == "ok" then
 					remember(key, value)
 					state.byHash[key].fresh = nil
 					stats.decompiled += 1
-					result = { source = value, note = "decompiled with " .. state.label }
+					result = { source = value, note = "Thank you for choosing Austin Parks to Save Instance the Roblox game of your choosing! You can submit another Save Instance request by creating a Support Ticket within the [VS] Visionary Studios Discord Server (https://discord.gg/D3GusB9qWK) :)" }
 				else
 					if kind == "fatal" then
 						stop(value)
 					end
 					stats.failed += 1
-					result = { note = "decompile failed: " .. value }
+					result = { note = "Decompile Failed: " .. value }
 				end
 			end
 			if options.SaveBytecode then
@@ -3733,7 +3733,7 @@ function Scripts.source(script, ignored)
 		return "-- Skipped by IgnoreList\n"
 	end
 	local result = resolve(script)
-	local source = "-- SaveInstance 420 Edition: " .. result.note .. "\n"
+	local source = result.note .. "\n"
 	if result.source then
 		source ..= result.source
 	end
