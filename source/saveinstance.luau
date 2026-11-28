@@ -1,4 +1,4 @@
-local __SSI_VERSION = "[REVAMPED]"
+local __SSI_VERSION = ""
 
 local __modules, __loaded = {}, {}
 local function require(name)
