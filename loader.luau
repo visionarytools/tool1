@@ -17,10 +17,10 @@ do
         return loadstring(game:HttpGet(base .. "saveinstance.luau", true), "saveinstance")()
     end)
     if not ok then
-        error("UniversalSynSaveInstance failed to load: " .. tostring(result))
+        error("[Austin's Save Instance] Failed to load: " .. tostring(result))
     end
     synsaveinstance = result
-    print("[SaveInstance] Library loaded.")
+    print("[Austin's Save Instance] Library Loaded")
 end
 
 --  PLATFORM
@@ -1024,5 +1024,5 @@ local function cleanup()
     if g then g:Destroy() end
     local p = playerGui:FindFirstChild("PlatformPrompt")
     if p then p:Destroy() end
-    print("[SaveInstance] Cleanup done.")
+    print("[Austin's Save Instance] Cleanup Finished")
 end
