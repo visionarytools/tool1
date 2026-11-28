@@ -5,7 +5,7 @@ local function require(name)
 	local cached = __loaded[name]
 	if cached ~= nil then return cached end
 	local loader = __modules[name]
-	if not loader then error("SaveInstance: missing module " .. tostring(name), 2) end
+	if not loader then error("[Austin's Save Instance]: Missing module " .. tostring(name), 2) end
 	local result = loader()
 	if result == nil then result = true end
 	__loaded[name] = result
@@ -319,7 +319,7 @@ function Collect.build(options)
 			end
 		end
 		if #job.roots == 0 then
-			error("Object must be an Instance or a list of Instances", 0)
+			error("[Austin's Save Instance]: Object must be an Instance or a list of Instances", 0)
 		end
 	elseif options.Mode == "full" then
 		for _, child in game:GetChildren() do
@@ -1277,7 +1277,7 @@ return function(version, ops)
 			Env.gethiddenproperty and (options.IgnoreSpecialProperties and "off (IgnoreSpecialProperties)" or "gethiddenproperty")
 				or "unavailable (unions and some properties will be incomplete)"))
 		if not Env.base64encode then
-			error("no working base64 encoder", 0)
+			error("[Austin's Save Instance]: No Working Base64 Encoder", 0)
 		end
 		local decompiler = Scripts.begin(options)
 		Log.info("decompiler: " .. decompiler)
@@ -1323,7 +1323,7 @@ return function(version, ops)
 		end
 
 		if options.SafeMode and Players.LocalPlayer then
-			pcall(Players.LocalPlayer.Kick, Players.LocalPlayer, "\nAustin's Save Instance: Saving this place, please wait...")
+			pcall(Players.LocalPlayer.Kick, Players.LocalPlayer, "\n[Austin's Save Instance]: Saving this place, please wait...")
 			pcall(function()
 				game:GetService("RunService"):Set3dRenderingEnabled(false)
 			end)
@@ -1385,7 +1385,7 @@ return function(version, ops)
 			-- saveinstance(workspace:FindFirstChild("Gone"), options) must not quietly save the
 			-- whole place instead: that takes minutes, and with a paid decompiler costs requests.
 			Telemetry.event("result", "nil_target")
-			error("saveinstance: the instance to save is nil (it does not exist right now)", 2)
+			error("[Austin's Save Instance]: The instance to save is nil (it does not exist right now)", 2)
 		end
 		if genv.__SaveInstance420Busy then
 			Telemetry.event("result", "busy")
@@ -4436,7 +4436,7 @@ function Writer.open(path, callback)
 		mode = "memory"
 		memory = {}
 	else
-		error("this executor has no writefile()", 0)
+		error("[Austin's Save Instance]: This executor has no writefile() function", 0)
 	end
 
 	local function flush()
