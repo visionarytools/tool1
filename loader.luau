@@ -239,7 +239,7 @@ local function startExperimentalCache()
     if experimentalCacheFolder then experimentalCacheFolder:Destroy() end
 
     experimentalCacheFolder        = Instance.new("Folder")
-    experimentalCacheFolder.Name   = "_ExperimentalCache"
+    experimentalCacheFolder.Name   = "Experimental Cache"
     experimentalCacheFolder.Parent = workspace.CurrentCamera
 
     print("[Experimental] ============================================")
