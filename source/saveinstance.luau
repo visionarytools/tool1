@@ -3380,7 +3380,7 @@ local nextRequestAt = 0
 local function apiDecompile(_, bytecode)
 	local wait = nextRequestAt - os.clock()
 	if wait > 0 then
-		task.wait()
+		task.wait(wait)
 	end
 	nextRequestAt = os.clock() + state.options.DecompilerApiGap
 	local response = Env.request({
@@ -3657,7 +3657,7 @@ function Scripts.prepare(list, onProgress)
 	local function worker()
 		while not state.stopped do
 			while not state.stopped and (inflight >= limit or os.clock() < cooldownUntil) do
-				task.wait()
+				task.wait(0.05)
 			end
 			if state.stopped then
 				break
@@ -4058,7 +4058,7 @@ local function waitForRegion(point, radius, maxWait)
 		return false
 	end
 	while os.clock() - started < maxWait do
-		task.wait()
+		task.wait(0.5)
 		local now = count()
 		if now == nil then
 			return false
@@ -4124,7 +4124,7 @@ function Streaming.run(options, onProgress)
 		end)
 		local limit = os.clock() + timeout
 		while not box.done and os.clock() < limit and os.clock() < deadline do
-			task.wait()
+			task.wait(0.1)
 		end
 		return box.done and box.ok
 	end
@@ -4153,13 +4153,13 @@ function Streaming.run(options, onProgress)
 	while active > 0 and os.clock() < deadline do
 		local elapsed = os.clock() - started
 		onProgress(done, total, done > 0 and (total - done) * elapsed / done or nil)
-		task.wait()
+		task.wait(0.25)
 	end
 
 	local settle = number(options.StreamingSettleTime, 5, 0, 60)
 	if settle > 0 then
 		onProgress(done, total, nil, "letting late regions arrive")
-		task.wait()
+		task.wait(settle)
 	end
 
 	local complete = done == total and failed == 0 and unsettled == 0
