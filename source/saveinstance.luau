@@ -3930,11 +3930,14 @@ function Serialize.run(job, writer, options, version, onProgress)
 	if not job.isModel then
 		-- ServerStorage never replicates, so it is always written here. Its contents neither
 		-- run nor render in Studio, which makes it the safe home for the extras folder.
-		push('<Item class="game" referent="' .. newReferent()
-			.. '"><Properties><string name="Name">game</string></Properties>')
+		push('<Item class="ServerStorage" referent="' .. newReferent()
+			.. '"><Properties><string name="Name">ServerStorage</string></Properties>')
+		if options.ReadMe or #job.extras > 0 then
+			push('<Item class="Folder" referent="' .. newReferent()
+				.. '"><Properties><string name="Name">SaveInstance420</string></Properties>')
 			if options.ReadMe then
 				push('<Item class="ModuleScript" referent="' .. newReferent()
-					.. '"><Properties><string name="Name">THANK YOU!</string><ProtectedString name="Source">'
+					.. '"><Properties><string name="Name">README</string><ProtectedString name="Source">'
 					.. cdata(readme(version)) .. "</ProtectedString></Properties></Item>")
 			end
 			for _, extra in job.extras do
