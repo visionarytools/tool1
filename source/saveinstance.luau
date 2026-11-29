@@ -324,7 +324,7 @@ function Collect.build(options)
 	elseif options.Mode == "full" then
 		for _, child in game:GetChildren() do
 			local className = child.ClassName
-			if className ~= "ServerStorage" and Schema.classInfo(className).saveable and not rules.skip(child, className) then
+			if className ~= "game" and Schema.classInfo(className).saveable and not rules.skip(child, className) then
 				table.insert(job.roots, child)
 			end
 		end
