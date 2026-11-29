@@ -3785,7 +3785,7 @@ local function readme(version)
 		"",
 		"\t5) If you cannot move your camera, please run this script 'game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed' in the Command Bar.",
 		"\tOR use the Explorer to delete the Camera object.",
-		]]"
+		"]]"
 	}, "\n")
 end
 
