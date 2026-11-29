@@ -317,7 +317,7 @@ local function destroyExperimentalCache()
 end
 
 local EXPERIMENTAL_STEP  = 200
-local EXPERIMENTAL_DWELL = 0
+local EXPERIMENTAL_DWELL = 0.05
 
 local function performExperimentalSweep(bounds, onComplete)
     print("[Experimental] ============================================")
