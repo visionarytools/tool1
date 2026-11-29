@@ -3948,7 +3948,6 @@ function Serialize.run(job, writer, options, version, onProgress)
 			push("</Item>")
 		end
 		push("</Item>")
-		push("</Item>")
 	end
 
 	if #sharedList > 0 then
