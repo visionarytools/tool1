@@ -4218,7 +4218,7 @@ local Env = require("env")
 local UI = {}
 
 local LINKS = { "[VS] Visionary Studios" }
-local ACCENT = Color3.fromRGB(150, 220, 120)
+local ACCENT = Color3.fromRGB(82, 130, 255)
 
 local function label(parent, y, height, size, font, color)
 	local text = Instance.new("TextLabel")
