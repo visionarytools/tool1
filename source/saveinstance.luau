@@ -3935,16 +3935,6 @@ function Serialize.run(job, writer, options, version, onProgress)
 				.. '"><Properties><string name="Name">THANK YOU!</string><ProtectedString name="Source">'
 				.. cdata(readme(version)) .. "</ProtectedString></Properties></Item>")
 		end
-		for _, extra in job.extras do
-			push('<Item class="Folder" referent="' .. newReferent() .. '"><Properties><string name="Name">'
-				.. text(extra.name) .. "</string></Properties>")
-			for _, instance in extra.contents do
-				if typeof(instance) == "Instance" then
-					writeInstance(instance, extra.folderize, 0, false)
-				end
-			end
-			push("</Item>")
-		end
 	end
 
 	if #sharedList > 0 then
