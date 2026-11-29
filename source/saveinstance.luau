@@ -3768,7 +3768,7 @@ local function readme(version)
 		"\t2) If your player cannot spawn into the game, please move the scripts in StarterPlayerScripts somewhere else. Then run 'game:GetService('Players').CharacterAutoLoads = true' in the Command Bar.",
 		"",
 		"\t3) If the chat system does not work, please use the Explorer to delete everything inside of the TextChatService/Chat service(s).",
-		"\tOR you can run 'game:GetService("Chat"):ClearAllChildren() game:GetService('TextChatService'):ClearAllChildren()' in the Command Bar.",
+		"\tOR you can run 'game:GetService('Chat'):ClearAllChildren() game:GetService('TextChatService'):ClearAllChildren()' in the Command Bar.",
 		"",
 		"\t4) If Union and MeshPart collisions do not work, please run the script below in the Command Bar:",
 		"",
@@ -3930,14 +3930,11 @@ function Serialize.run(job, writer, options, version, onProgress)
 	if not job.isModel then
 		-- ServerStorage never replicates, so it is always written here. Its contents neither
 		-- run nor render in Studio, which makes it the safe home for the extras folder.
-		push('<Item class="ServerStorage" referent="' .. newReferent()
-			.. '"><Properties><string name="Name">ServerStorage</string></Properties>')
-		if options.ReadMe or #job.extras > 0 then
-			push('<Item class="Folder" referent="' .. newReferent()
-				.. '"><Properties><string name="Name">SaveInstance420</string></Properties>')
+		push('<Item class="game" referent="' .. newReferent()
+			.. '"><Properties><string name="Name">game</string></Properties>')
 			if options.ReadMe then
 				push('<Item class="ModuleScript" referent="' .. newReferent()
-					.. '"><Properties><string name="Name">README</string><ProtectedString name="Source">'
+					.. '"><Properties><string name="Name">THANK YOU!</string><ProtectedString name="Source">'
 					.. cdata(readme(version)) .. "</ProtectedString></Properties></Item>")
 			end
 			for _, extra in job.extras do
