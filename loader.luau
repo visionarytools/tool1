@@ -75,7 +75,7 @@ local function startTeleportLoop()
         if ch and ch.PrimaryPart then
             ch:PivotTo(CFrame.new(platform.Position + Vector3.new(0, 5, 0)))
         end
-        task.wait(0.5)
+        task.wait()
     end)
     print("[Platform] Teleport loop started.")
 end
@@ -271,7 +271,7 @@ local function startExperimentalCache()
         if child.Name:find("LocalOnly") then return end
         if child == experimentalCacheFolder then return end
 
-        task.wait(0.15)
+        task.wait()
 
         if not experimentalCacheFolder:FindFirstChild(child.Name) then
             local ok, clone = pcall(function() return child:Clone() end)
@@ -355,7 +355,7 @@ local function performExperimentalSweep(bounds, onComplete)
                     cur:PivotTo(CFrame.new(pos))
                 else
                     warn("[Experimental] [Sweep] Character lost mid-sweep, waiting for respawn...")
-                    task.wait(2)
+                    task.wait()
                     cur = player.Character
                     if cur and cur.PrimaryPart then
                         cur:PivotTo(CFrame.new(pos))
@@ -954,7 +954,7 @@ showPlatformPrompt(function(wantsPlatform)
                     print("[Experimental] Teleport loop resumed.")
                 end
 
-                task.wait(2.5)
+                task.wait()
                 tween(runBtn, {BackgroundColor3 = T.accent}, 0.3):Play()
                 runBtn.Text           = "▶  Run & Save Instance"
                 pill.Text             = "  Ready  "
@@ -994,7 +994,7 @@ showPlatformPrompt(function(wantsPlatform)
 
                 if wasLooping then startTeleportLoop() end
 
-                task.wait(2.5)
+                task.wait()
                 tween(runBtn, {BackgroundColor3 = T.accent}, 0.3):Play()
                 runBtn.Text           = "▶  Run & Save Instance"
                 pill.Text             = "  Ready  "
