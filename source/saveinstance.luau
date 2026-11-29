@@ -3765,10 +3765,10 @@ local function readme(version)
 		"",
 		"\t1) Server Scripts, ServerScriptService, and ServerStorage are impossible to save due to FilteringEnabled.",
 		"",
-		"\t2) If your player cannot spawn into the game, please move the scripts in StarterPlayerScripts somewhere else. Then run "game:GetService("Players").CharacterAutoLoads = true" in the Command Bar.",
+		"\t2) If your player cannot spawn into the game, please move the scripts in StarterPlayerScripts somewhere else. Then run 'game:GetService("Players").CharacterAutoLoads = true' in the Command Bar.",
 		"",
 		"\t3) If the chat system does not work, please use the Explorer to delete everything inside of the TextChatService/Chat service(s).",
-		"\tOR you can run "game:GetService("Chat"):ClearAllChildren() game:GetService("TextChatService"):ClearAllChildren()" in the Command Bar.",
+		"\tOR you can run 'game:GetService("Chat"):ClearAllChildren() game:GetService("TextChatService"):ClearAllChildren()' in the Command Bar.",
 		"",
 		"\t4) If Union and MeshPart collisions do not work, please run the script below in the Command Bar:",
 		"",
@@ -3783,7 +3783,7 @@ local function readme(version)
 		"",
 		"\tprint("Done!")",
 		"",
-		"\t5) If you cannot move your camera, please run this script "game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed" in the Command Bar.",
+		"\t5) If you cannot move your camera, please run this script 'game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed' in the Command Bar.",
 		"\tOR use the Explorer to delete the Camera object.",
 		]]"
 	}, "\n")
