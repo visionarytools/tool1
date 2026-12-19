@@ -4312,7 +4312,7 @@ local TextService = game:GetService("TextService")
 local UI = {}
 
 local LINKS = { "[VS] Visionary Studios" }
-local ACCENT = Color3.fromRGB(150, 220, 120)
+local ACCENT = Color3.fromRGB(82, 130, 255)
 local ACCENT_SOFT = Color3.fromRGB(198, 240, 165)
 local DANGER = Color3.fromRGB(235, 100, 100)
 local TEXT = Color3.fromRGB(236, 238, 242)
