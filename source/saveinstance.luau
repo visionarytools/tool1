@@ -1661,7 +1661,11 @@ __modules["promo"] = function()
 -- executor. It is named when a save ends (panel, console) and in the README saved into each
 -- place. Keep this text in step with the header in tools/bundle.mjs and the docs.
 return {
-	site = "[VS] Visionary Studios"
+	site = "[VS] Visionary Studios",
+	line = "[VS] Visionary Studios",
+	failedLine = "[VS] Visionary Studios",
+	panel = "[VS] Visionary Studios",
+	panelFailed = "[VS] Visionary Studios",
 }
 end
 
