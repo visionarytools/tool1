@@ -1160,6 +1160,7 @@ local Writer = require("writer")
 local Streaming = require("streaming")
 local UI = require("ui")
 local Telemetry = require("telemetry")
+local Promo = require("promo")
 
 local Players = game:GetService("Players")
 
@@ -1243,6 +1244,7 @@ end
 return function(version, ops)
 	local genv = (getgenv and getgenv()) or _G
 	Telemetry.attach(ops)
+	local promoted = false -- the console names saveinstance.com once per load, not on every save
 
 	if genv.__SaveInstance420Dev then
 		-- Development only: lets tools/live.mjs tests reach individual modules.
@@ -1450,6 +1452,10 @@ return function(version, ops)
 				Util.formatBytes(result.bytes), Util.formatDuration(result.elapsed)), true)
 			ui.close(6)
 		end
+		if not promoted then
+			promoted = true
+			Log.info(ok and Promo.line or Promo.failedLine)
+		end
 		status.phase = ok and "done" or "failed"
 		status.result = result
 
@@ -1649,6 +1655,19 @@ function Options.resolve(first, second)
 end
 
 return Options
+end
+
+__modules["promo"] = function()
+-- saveinstance.com saves a game's map, UI and scripts from its link, in the browser, with no
+-- executor. It is named when a save ends (panel, console) and in the README saved into each
+-- place. Keep this text in step with the header in tools/bundle.mjs and the docs.
+return {
+	site = "saveinstance.com",
+	line = "Also try https://saveinstance.com: save a game from its link, in your browser, no executor needed",
+	failedLine = "Or save it from your browser: https://saveinstance.com (paste the game link, no executor needed)",
+	panel = "Also try saveinstance.com: save games from your browser",
+	panelFailed = "Or save it from your browser at saveinstance.com",
+}
 end
 
 __modules["quirks"] = function()
@@ -3810,6 +3829,7 @@ local Scripts = require("scripts")
 local Encode = require("encode")
 local Env = require("env")
 local Util = require("util")
+local Promo = require("promo")
 
 local Serialize = {}
 
@@ -4278,11 +4298,14 @@ end
 __modules["ui"] = function()
 -- On-screen status panel. Lives in gethui()/CoreGui so it is never part of a save.
 local Env = require("env")
+local Promo = require("promo")
 
 local UI = {}
 
 local LINKS = { "[VS] Visionary Studios" }
 local ACCENT = Color3.fromRGB(82, 130, 255)
+local WIDTH, HEIGHT = 460, 100
+local PROMO_ROW = 20 -- the panel grows by this when the save ends, to show the promo line
 
 local function label(parent, y, height, size, font, color)
 	local text = Instance.new("TextLabel")
@@ -4315,7 +4338,7 @@ function UI.open(version)
 		local panel = Instance.new("Frame")
 		panel.AnchorPoint = Vector2.new(0.5, 1)
 		panel.Position = UDim2.new(0.5, 0, 1, -48)
-		panel.Size = UDim2.fromOffset(460, 100)
+		panel.Size = UDim2.fromOffset(WIDTH, HEIGHT)
 		panel.BackgroundColor3 = Color3.fromRGB(17, 19, 24)
 		panel.BackgroundTransparency = 0.06
 		panel.BorderSizePixel = 0
@@ -4349,8 +4372,11 @@ function UI.open(version)
 		Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
 
 		local detail = label(panel, 72, 16, 12, Enum.Font.Gotham, Color3.fromRGB(165, 170, 180))
+		-- Hidden until the save ends. The panel is anchored at its bottom, so it grows upward.
+		local promo = label(panel, 92, 16, 12, Enum.Font.GothamMedium, ACCENT)
+		promo.Visible = false
 		gui.Parent = parent
-		return { gui = gui, phase = phase, fill = fill, detail = detail, link = link, title = title }
+		return { gui = gui, panel = panel, phase = phase, fill = fill, detail = detail, link = link, title = title, promo = promo }
 	end)
 	if not ok then
 		return nil
@@ -4388,6 +4414,9 @@ function UI.open(version)
 			parts.detail.Text = detailText or ""
 			parts.fill.Size = UDim2.fromScale(1, 1)
 			parts.fill.BackgroundColor3 = success and ACCENT or Color3.fromRGB(230, 95, 95)
+			parts.promo.Text = success and Promo.panel or Promo.panelFailed
+			parts.promo.Visible = true
+			parts.panel.Size = UDim2.fromOffset(WIDTH, HEIGHT + PROMO_ROW)
 		end)
 	end
 
