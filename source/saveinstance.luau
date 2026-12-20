@@ -4495,7 +4495,7 @@ function UI.open(version)
 		local detail = label(card, UDim2.fromOffset(PAD, 78), UDim2.new(1, -(2 * PAD + RIGHT_COLUMN), 0, 16), 13, REGULAR, MUTED)
 		local elapsed = label(card, UDim2.new(1, -(PAD + RIGHT_COLUMN), 0, 78), UDim2.fromOffset(RIGHT_COLUMN, 16), 13, REGULAR,
 			MUTED, Enum.TextXAlignment.Right)
-		local promo = label(card, UDim2.fromOffset(PAD, 100), UDim2.new(1, -2 * PAD, 0, 16), 13, MEDIUM, ACCENT)
+		local promo = label(card, UDim2.fromOffset(PAD, 100), UDim2.new(1, -2 * PAD, 0, 16), 13, MEDIUM, Color3.fromRGB(150, 220, 120))
 		promo.TextTransparency = 1
 		promo.Visible = false
 		
