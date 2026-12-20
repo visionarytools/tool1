@@ -1278,7 +1278,7 @@ return function(version, ops)
 			Env.gethiddenproperty and (options.IgnoreSpecialProperties and "off (IgnoreSpecialProperties)" or "gethiddenproperty")
 				or "unavailable (unions and some properties will be incomplete)"))
 		if not Env.base64encode then
-			error("[Austin's Save Instance]: No Working Base64 Encoder", 0)
+			error("[]: No Working Base64 Encoder", 0)
 		end
 		local decompiler = Scripts.begin(options)
 		Log.info("decompiler: " .. decompiler)
@@ -1324,7 +1324,7 @@ return function(version, ops)
 		end
 
 		if options.SafeMode and Players.LocalPlayer then
-			pcall(Players.LocalPlayer.Kick, Players.LocalPlayer, "\n[Austin's Save Instance]: Saving this place, please wait...")
+			pcall(Players.LocalPlayer.Kick, Players.LocalPlayer, "\n[]: Saving this place, please wait...")
 			pcall(function()
 				game:GetService("RunService"):Set3dRenderingEnabled(false)
 			end)
@@ -4443,8 +4443,7 @@ function UI.open(version)
 		rounded(dot, UDim.new(1, 0))
 		local title = label(card, UDim2.fromOffset(PAD + 16, 12), UDim2.new(1, -(2 * PAD + 16 + RIGHT_COLUMN), 0, 20), 16, BOLD, TEXT)
 		title.RichText = true
-		title.Text = string.format('SaveInstance <font color="#%s">420</font> Edition  <font color="#%s" size="13">%s</font>',
-			ACCENT:ToHex(), MUTED:ToHex(), escape(version))
+		title.Text = "Austin's Save Instance"
 		local link = label(card, UDim2.new(1, -(PAD + RIGHT_COLUMN), 0, 12), UDim2.fromOffset(RIGHT_COLUMN, 20), 13, REGULAR, MUTED,
 			Enum.TextXAlignment.Right)
 		link.Text = LINKS[1]
