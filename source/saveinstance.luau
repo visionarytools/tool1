@@ -1047,7 +1047,7 @@ __modules["log"] = function()
 -- Console output, warnings, and the optional debug log file.
 local Log = {}
 
-local PREFIX = "[SaveInstance] "
+local PREFIX = "[Austin's Save Instance] "
 local MAX_WARNINGS = 200
 
 local debugEnabled = false
@@ -1390,7 +1390,7 @@ return function(version, ops)
 		end
 		if genv.__SaveInstance420Busy then
 			Telemetry.event("result", "busy")
-			warn("[SaveInstance] A save is already running")
+			warn("[Austin's Save Instance] A save is already running")
 			return { ok = false, error = "a save is already running" }
 		end
 		genv.__SaveInstance420Busy = true
