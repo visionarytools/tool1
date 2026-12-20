@@ -2144,11 +2144,11 @@ function Schema.plan(className)
 					local readable = type(permits) == "table" and permits.Read ~= nil
 					if engineType then
 						add(member.Name, REFLECTION_TYPES[engineType] or engineType, not readable, nil)
-					elseif member.Serialized == false then
-						-- The running engine says Studio does not save this one (for example a legacy
-						-- MeshId whose MeshContent twin is saved instead): the snapshot must not add it.
-						seen[member.Name] = true
 					end
+				elseif member.Serialized == false then
+					-- The running engine says Studio does not save this one (for example a legacy
+					-- MeshId whose MeshContent twin is saved instead): the snapshot must not add it.
+					seen[member.Name] = true
 				end
 			end
 		end
