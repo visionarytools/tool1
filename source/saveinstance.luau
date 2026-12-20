@@ -4443,7 +4443,7 @@ function UI.open(version)
 		rounded(dot, UDim.new(1, 0))
 		local title = label(card, UDim2.fromOffset(PAD + 16, 12), UDim2.new(1, -(2 * PAD + 16 + RIGHT_COLUMN), 0, 20), 16, BOLD, TEXT)
 		title.RichText = true
-		title.Text = string.format('Austin's Save Instance',
+		title.Text = string.format("Austin's Save Instance",
 			ACCENT:ToHex(), MUTED:ToHex(), escape(version))
 		local link = label(card, UDim2.new(1, -(PAD + RIGHT_COLUMN), 0, 12), UDim2.fromOffset(RIGHT_COLUMN, 20), 13, REGULAR, MUTED,
 			Enum.TextXAlignment.Right)
