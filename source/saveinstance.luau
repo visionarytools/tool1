@@ -4312,7 +4312,7 @@ local TextService = game:GetService("TextService")
 local UI = {}
 
 local LINKS = { "[VS] Visionary Studios" }
-local ACCENT = Color3.fromRGB(150, 220, 120)
+local ACCENT = Color3.fromRGB(82, 130, 255)
 local ACCENT_SOFT = Color3.fromRGB(198, 240, 165)
 local DANGER = Color3.fromRGB(235, 100, 100)
 local TEXT = Color3.fromRGB(236, 238, 242)
@@ -4443,7 +4443,7 @@ function UI.open(version)
 		rounded(dot, UDim.new(1, 0))
 		local title = label(card, UDim2.fromOffset(PAD + 16, 12), UDim2.new(1, -(2 * PAD + 16 + RIGHT_COLUMN), 0, 20), 16, BOLD, TEXT)
 		title.RichText = true
-		title.Text = string.format('SaveInstance <font color="#%s">420</font> Edition  <font color="#%s" size="13">%s</font>',
+		title.Text = string.format('Austin's Save Instance',
 			ACCENT:ToHex(), MUTED:ToHex(), escape(version))
 		local link = label(card, UDim2.new(1, -(PAD + RIGHT_COLUMN), 0, 12), UDim2.fromOffset(RIGHT_COLUMN, 20), 13, REGULAR, MUTED,
 			Enum.TextXAlignment.Right)
