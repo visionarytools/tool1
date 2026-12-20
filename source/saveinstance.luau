@@ -1486,7 +1486,7 @@ local Options = {}
 -- { name, default } in display order. Names are matched case-insensitively.
 local SPECS = {
 	-- What to save
-	{ "Mode", "optimized" }, -- "optimized" | "full" | "scripts"
+	{ "Mode", "full" }, -- "optimized" | "full" | "scripts"
 	{ "Object", false }, -- Instance or { Instance } to save as a model (.rbxmx)
 	{ "IsModel", "auto" },
 	{ "ExtraInstances", {} },
