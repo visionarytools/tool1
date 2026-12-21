@@ -337,7 +337,7 @@ local function performExperimentalSweep(bounds, onComplete)
 
     local spanX  = bounds.maxX - bounds.minX
     local spanZ  = bounds.maxZ - bounds.minZ
-    local sweepY = bounds.maxY + 250
+    local sweepY = bounds.maxY
     local stepsX = math.ceil(spanX / EXPERIMENTAL_STEP) + 1
     local stepsZ = math.ceil(spanZ / EXPERIMENTAL_STEP) + 1
     local total  = stepsX * stepsZ
